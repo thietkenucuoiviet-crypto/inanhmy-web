@@ -1356,6 +1356,7 @@ body .fab{gap:16px !important}
        note:'Nên báo môi trường sử dụng (tủ lạnh, ngoài trời…) để bên em chọn đúng loại keo.'}
     ];
     var TEM_ORDER=['Tem chống nước','Tem nhựa','Tem trong','Tem xi','Tem 7 màu'];
+    var TEM_COVER={'Tem chống nước':'img/tem/chongnuoc-5.jpg','Tem nhựa':'img/tem/nhua-37.jpg','Tem trong':'img/tem/trong-34.jpg','Tem xi':'img/tem/xi-20.jpg','Tem cuộn':'img/tem/cuon-2.jpg'};
     TEMT.sort(function(x,y){var i=TEM_ORDER.indexOf(x.n),j=TEM_ORDER.indexOf(y.n); return (i<0?99:i)-(j<0?99:j);});
     function temEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
     function openTemChooser(){
@@ -1366,7 +1367,7 @@ body .fab{gap:16px !important}
       var w=document.createElement('div'); w.className='tem-types';
       TEMT.forEach(function(t){
         var b=document.createElement('button'); b.type='button'; b.className='tem-type';
-        var g0=GAL['Tem nhãn › '+t.n]; var im0=(g0&&g0.length)?'<img class="tt-img" loading="lazy" alt="'+temEsc(t.n)+' - In Anh Mỹ" src="'+g0[0]+'">':'';
+        var g0=GAL['Tem nhãn › '+t.n]; var cv0=TEM_COVER[t.n]||((g0&&g0.length)?g0[0]:''); var im0=cv0?'<img class="tt-img" loading="lazy" alt="'+temEsc(t.n)+' - In Anh Mỹ" src="'+cv0+'">':'';
         b.innerHTML=im0+'<b>'+temEsc(t.n)+'</b><small>'+temEsc(t.sub)+'</small><span class="go">Xem mẫu &amp; chất liệu →</span>';
         b.addEventListener('click',function(){openTemType(t);});
         w.appendChild(b);
