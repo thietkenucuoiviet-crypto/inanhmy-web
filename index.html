@@ -424,7 +424,12 @@
 
   /* ===== TEM: chọn loại decal ===== */
   .tem-types{grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:10px}
-  .tem-type{display:block; width:100%; text-align:left; font-family:inherit; color:inherit; cursor:pointer; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:14px 14px 12px; transition:transform .15s,border-color .15s}
+  .tem-type{display:block; width:100%; text-align:left; font-family:inherit; color:inherit; cursor:pointer; background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:0 0 12px; overflow:hidden; transition:transform .15s,border-color .15s}
+  .tem-type .tt-img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:#0d1b4a}
+  .tem-type b,.tem-type small,.tem-type .go{margin-left:14px; margin-right:14px}
+  .tem-type .tt-img+b{margin-top:10px}
+  .tem-type.all{padding:14px 0 12px}
+  @media(max-width:520px){.tem-type .tt-img{aspect-ratio:2/1}}
   .tem-type:hover,.tem-type:focus-visible{transform:translateY(-2px); border-color:var(--gold-strong); outline:none}
   .tem-type b{display:block; font-size:.98rem; font-weight:800}
   .tem-type small{display:block; margin-top:4px; font-size:.78rem; line-height:1.45; color:var(--ink-soft)}
@@ -1363,7 +1368,8 @@ body .fab{gap:16px !important}
       var w=document.createElement('div'); w.className='tem-types';
       TEMT.forEach(function(t){
         var b=document.createElement('button'); b.type='button'; b.className='tem-type';
-        b.innerHTML='<b>'+temEsc(t.n)+'</b><small>'+temEsc(t.sub)+'</small><span class="go">Xem mẫu &amp; chất liệu →</span>';
+        var g0=GAL['Tem nhãn › '+t.n]; var im0=(g0&&g0.length)?'<img class="tt-img" loading="lazy" alt="'+temEsc(t.n)+' - In Anh Mỹ" src="'+g0[0]+'">':'';
+        b.innerHTML=im0+'<b>'+temEsc(t.n)+'</b><small>'+temEsc(t.sub)+'</small><span class="go">Xem mẫu &amp; chất liệu →</span>';
         b.addEventListener('click',function(){openTemType(t);});
         w.appendChild(b);
       });
